@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+  <meta charset="utf-8" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    #map {
+      height: 100%;
+      width: 100%;
+    }
+  </style>
+
+  <!-- 구글지도 API: 여기에 너의 API 키 입력 -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBWiog9fA0fk-M_14I__NTpRKfrnVeeGe4"></script>
+
+  <script>
+    let map;
+    let marker = null;
+
+    function init() {
+      // 기본 위치: 대전 중심
+      const center = { lat: 36.35, lng: 127.38 };
+
+      map = new google.maps.Map(document.getElementById("map"), {
+        center: center,
+        zoom: 13,
+        mapTypeId: google.maps.MapTypeId.ROADMAP
+      });
+
+      // 지도 클릭 시 실행
+      map.addListener("click", function(event) {
+        const lat = event.latLng.lat();
+        const lon = event.latLng.lng();
+
+        // 기존 마커 제거
+        if (marker !== null) {
+          marker.setMap(null);
+        }
+
+        // 새 마커 추가
+        marker = new google.maps.Marker({
+          position: { lat: lat, lng: lon },
+          map: map
+        });
+
+        // App Inventor로 "위도,경도" 형식으로 전달
+        if (typeof AppInventor !== "undefined" && AppInventor.setWebViewString) {
+          AppInventor.setWebViewString(lat + "," + lon);
+        }
+      });
+    }
+  </script>
+</head>
+
+<body onload="init()">
+  <div id="map"></div>
+</body>
+</html>
+
